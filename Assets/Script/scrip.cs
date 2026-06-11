@@ -1,22 +1,28 @@
-
+using System.Collections;
+using System.Security.Cryptography;
 using UnityEngine;
 
 public class scrip : MonoBehaviour
 {
     [SerializeField] private float Move;
     [SerializeField] private float Speed;
-    [SerializeField] private float Dash;
+    [SerializeField] private float Tele;
+    [SerializeField] private GameObject HitBox;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        HitBox.SetActive(false);
     }
 
     // Update is called once per frame
     void Update()
     {
         MovingHandle();
-        DashHanle();
+        TeleportHandle();
+        if (Input.GetKeyDown(KeyCode.Mouse1))
+        {
+           StartCoroutine(clickAttack());
+        }
     }
     private void MovingHandle() //Di chuyen theo basic
     {
@@ -34,17 +40,23 @@ public class scrip : MonoBehaviour
         }
         transform.Translate(Vector3.right*Move*Speed*Time.deltaTime);
     }
-    private void DashHanle()
+    private void TeleportHandle()
     {
         if (Input.GetKeyDown(KeyCode.C) && Input.GetKey(KeyCode.D))
         {
-            Dash = 2;
+            Tele = 2;
         }
         else if(Input.GetKeyDown(KeyCode.C) && Input.GetKey(KeyCode.A))
         {
-             Dash = -2;
+             Tele = -2;
         }
-        transform.Translate(Vector3.right*Dash);
-                Dash = 0;
+        transform.Translate(Vector3.right*Tele);
+                Tele = 0;
+    }
+    private IEnumerator clickAttack()
+    {
+        HitBox.SetActive(true);
+        yield return new WaitForSeconds(0.2f);
+        HitBox.SetActive(false);
     }
 }
