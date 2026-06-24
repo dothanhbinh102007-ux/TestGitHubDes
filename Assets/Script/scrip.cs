@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Security.Cryptography;
 using UnityEngine;
 
 public class scrip : MonoBehaviour
@@ -7,11 +6,10 @@ public class scrip : MonoBehaviour
     [SerializeField] private float Move;
     [SerializeField] private float Speed;
     [SerializeField] private float Tele;
-    [SerializeField] private GameObject HitBox;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [SerializeField] private GameObject hitBox;
     void Start()
     {
-        HitBox.SetActive(false);
+        hitBox.SetActive(false);
     }
 
     // Update is called once per frame
@@ -21,7 +19,7 @@ public class scrip : MonoBehaviour
         TeleportHandle();
         if (Input.GetKeyDown(KeyCode.Mouse1))
         {
-           StartCoroutine(clickAttack());
+            StartCoroutine(clickAttack());
         }
     }
     private void MovingHandle() //Di chuyen theo basic
@@ -48,15 +46,15 @@ public class scrip : MonoBehaviour
         }
         else if(Input.GetKeyDown(KeyCode.C) && Input.GetKey(KeyCode.A))
         {
-             Tele = -2;
+            Tele = -2;
         }
         transform.Translate(Vector3.right*Tele);
-                Tele = 0;
+            Tele = 0;
     }
     private IEnumerator clickAttack()
     {
-        HitBox.SetActive(true);
+        hitBox.SetActive(true);
         yield return new WaitForSeconds(0.2f);
-        HitBox.SetActive(false);
+        hitBox.SetActive(false);
     }
 }
